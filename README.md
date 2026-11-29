@@ -90,7 +90,7 @@ print(tokenizer.decode(output[0][inputs.shape[1]:], skip_special_tokens=True))
 ```bash
 ollama run hf.co/mimr05-dev/Llama-3.1-8B-triage-hellokitty-GGUF:Q4_K_M
 ```
-The GGUF repository includes a [`Modelfile`](https://huggingface.co/mimr05-dev/Llama-3.1-8B-triage-hellokitty-GGUF/blob/main/Modelfile) that already sets temperature 0 and the system prompt, so you can type a customer message directly.
+Before sending a message, set the system prompt and temperature inside the Ollama session: type `/set system` followed by the text of `data/system_prompt.txt`, then `/set parameter temperature 0`. The GGUF repository's `Modelfile` already includes both, but it is only used when you build the model locally with `ollama create`.
 
 ### Option 4: vLLM (not tested)
 For the adapter on top of the 16-bit base model:
